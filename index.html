@@ -114,12 +114,17 @@ h1 .h1-area{display:block;color:var(--gold)}
 
 /* Barra fixa no celular */
 /* Botão flutuante do WhatsApp (canto da tela, aparece depois da primeira dobra) */
-.zap{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:16px;background:#fff;color:#111;box-shadow:0 14px 34px -10px rgb(0 0 0 / .55),0 2px 6px rgb(0 0 0 / .18);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s linear .35s}
+.zap{position:fixed;right:28px;bottom:56px;z-index:45;display:block;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s linear .35s}
 .zap.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s}
 .zap:hover{transform:translateY(-2px)}
-.zap__icone{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#25D366;color:#fff;flex:none}
-.zap__icone svg{width:26px;height:26px}
-.zap__texto{font-family:var(--font-text);font-size:15px;font-weight:500;line-height:1.2;white-space:nowrap}
+.zap__icone{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 0 10px rgb(37 211 102 / .55),0 0 22px rgb(37 211 102 / .3),0 8px 20px -6px rgb(0 0 0 / .5)}
+.zap__icone svg{width:32px;height:32px}
+.zap__texto{position:absolute;right:calc(100% + 12px);top:50%;padding:11px 18px;border-radius:12px;background:#fff;color:#111;font-family:var(--font-text);font-size:15px;font-weight:500;line-height:1.2;white-space:nowrap;box-shadow:0 10px 26px -10px rgb(0 0 0 / .55),0 2px 6px rgb(0 0 0 / .15);opacity:0;visibility:hidden;transform:translate(8px,-50%);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s linear .25s;pointer-events:none}
+.zap:hover .zap__texto,.zap:focus-visible .zap__texto{opacity:1;visibility:visible;transform:translate(0,-50%);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s}
+@media (prefers-reduced-motion:no-preference){
+  .zap__icone{animation:neon 2.4s ease-in-out infinite}
+  @keyframes neon{0%,100%{box-shadow:0 0 8px rgb(37 211 102 / .45),0 0 18px rgb(37 211 102 / .22),0 8px 20px -6px rgb(0 0 0 / .5)}50%{box-shadow:0 0 14px rgb(57 255 140 / .75),0 0 32px rgb(57 255 140 / .4),0 8px 20px -6px rgb(0 0 0 / .5)}}
+}
 
 @media (max-width:900px){
   .hero{align-items:stretch}
@@ -147,10 +152,9 @@ h1 .h1-area{display:block;color:var(--gold)}
   .brand__name small{display:none}
   .icon-btn{width:40px;height:40px}
   .fact{font-size:13px;justify-content:center;text-align:left}
-  .zap{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));gap:10px;padding:6px 18px 6px 6px;border-radius:14px}
-  .zap__icone{width:42px;height:42px}
-  .zap__icone svg{width:24px;height:24px}
-  .zap__texto{font-size:14px}
+  .zap{right:18px;bottom:calc(40px + env(safe-area-inset-bottom))}
+  .zap__icone{width:54px;height:54px}
+  .zap__icone svg{width:29px;height:29px}
 }
 /* SEÇÃO 2 — Qual é a sua situação? (4 casos, cada um abre o WhatsApp com a mensagem certa) */
 .casos{position:relative;isolation:isolate;overflow:hidden;padding:120px 0 128px;border-top:1px solid rgb(255 255 255 / .06);background:var(--bg)}
@@ -893,7 +897,7 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
   </div>
 </footer>
 
-<a class="zap wa" href="#" aria-hidden="true" tabindex="-1" data-msg="Olá! Comprei um imóvel na planta e gostaria de falar com um advogado sobre um problema com a construtora.">
+<a class="zap wa" href="#" aria-label="Falar com a equipe pelo WhatsApp" aria-hidden="true" tabindex="-1" data-msg="Olá! Comprei um imóvel na planta e gostaria de falar com um advogado sobre um problema com a construtora.">
   <span class="zap__icone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span>
   <span class="zap__texto">Fale com nossa equipe</span>
 </a>
