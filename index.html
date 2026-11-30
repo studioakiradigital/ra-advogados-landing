@@ -86,9 +86,7 @@ a{color:inherit;text-decoration:none}
 
 h1{margin-top:0;font-family:var(--font-display);font-weight:700;font-size:clamp(34px,3.7vw,50px);line-height:1.08;letter-spacing:.01em;text-transform:uppercase;color:var(--ivory);text-wrap:balance}
 h1 .h1-area{display:block;color:var(--gold)}
-.lead{margin-top:22px;font-size:18px;line-height:1.6;color:var(--ivory)}
-.lead em{font-style:normal;font-weight:500;color:var(--gold-2)}
-.nudge{margin-top:22px;font-size:15px;color:var(--muted);max-width:42ch}
+.nudge{margin-top:22px;font-size:17px;line-height:1.6;color:var(--muted);max-width:44ch}
 .nudge em{font-style:normal;color:var(--gold-2)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 32px;border-radius:var(--r);font-family:var(--font-text);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transition:transform .2s var(--ease),box-shadow .2s,filter .2s}
@@ -141,8 +139,7 @@ h1 .h1-area{display:block;color:var(--gold)}
 @media (max-width:560px){
   :root{--gutter:20px}
   h1{font-size:30px}
-  .lead{font-size:17px;margin-top:16px}
-  .nudge{font-size:14px;margin-top:16px}
+  .nudge{font-size:16px;margin-top:16px}
   .hero__text{padding:104px 0 64px}
   .nav{top:10px}
   .nav__bar{min-height:62px;padding:10px 12px 10px 14px;width:calc(100% - 20px)}
@@ -466,6 +463,52 @@ section[id]{scroll-margin-top:96px}
   .marco__txt h3{font-size:16px}
   .sinais__fim .btn--gold{display:none}
 }
+/* SEÇÃO — Instagram ("Fique por dentro"), estrutura da referência: cartão escuro, texto à esquerda, dois iPhones inclinados à direita */
+.insta{padding:110px 0 calc(110px + var(--aba,0px))}
+.insta__card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:600px;border-radius:28px;overflow:hidden;background:radial-gradient(90% 120% at 85% 10%,rgb(205 142 36 / .10),transparent 60%),#121212;border:1px solid rgb(255 255 255 / .07)}
+.insta__texto{position:relative;z-index:2;padding:64px 0 64px 64px;align-self:center}
+.insta__selo{display:inline-block;padding:12px 24px;border-radius:8px;border:1px solid rgb(255 255 255 / .12);background:rgb(255 255 255 / .03);font-size:12px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--ivory)}
+.insta__perfil{display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--ivory)}
+.insta__arroba{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500}
+.insta__arroba svg{width:20px;height:20px}
+.insta__perfil small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.insta h2{margin-top:24px;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.insta h2 span{display:block;color:var(--gold)}
+.insta__divisor{position:relative;display:block;width:200px;height:12px;margin-top:22px}
+.insta__divisor::before{content:"";position:absolute;left:22px;right:0;top:50%;height:1px;background:linear-gradient(90deg,rgb(205 142 36 / .6),transparent)}
+.insta__divisor::after{content:"";position:absolute;left:4px;top:50%;width:8px;height:8px;background:var(--gold-2);transform:translateY(-50%) rotate(45deg)}
+.insta__texto > p{margin-top:18px;max-width:42ch;font-size:17px;color:var(--muted)}
+.insta__texto > p + p{margin-top:12px}
+.insta__btn{margin-top:30px}
+.insta__btn svg{width:20px;height:20px}
+.insta .insta__info{margin-top:16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2)}
+/* iPhones desenhados no próprio site (moldura de titânio + tela) */
+.insta__celulares{position:relative;min-height:600px}
+.celular{position:absolute;left:50%;top:70px;width:320px;aspect-ratio:9/19.4;padding:9px;border-radius:46px;background:linear-gradient(145deg,#a29a8c,#4a463f 22%,#c9c1b3 48%,#3d3a34 74%,#8f877a);box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .35),0 30px 60px -20px rgb(0 0 0 / .85);transform:translateX(-50%) translateY(var(--mov-y,0px)) rotate(var(--mov-r,14deg));will-change:transform}
+.celular::before{content:"";position:absolute;left:50%;top:20px;z-index:2;width:78px;height:22px;border-radius:12px;background:#000;transform:translateX(-50%)}
+.celular__tela{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#0b0b0b}
+.celular__tela > img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media (max-width:900px){
+  .insta__card{grid-template-columns:1fr}
+  .insta__texto{padding:56px 32px 8px;text-align:center}
+  .insta__perfil{justify-content:center;text-align:left}
+  .insta__divisor{margin-inline:auto}
+  .insta__texto > p{margin-inline:auto}
+  .insta__btn{margin-inline:auto}
+  .insta__celulares{min-height:460px}
+  .celular{width:240px;top:40px}
+}
+@media (max-width:560px){
+  .insta{padding:72px 0 calc(80px + var(--aba,0px))}
+  .insta__card{border-radius:22px}
+  .insta__texto{padding:44px 20px 0}
+  .insta h2{font-size:26px}
+  .insta__texto > p{font-size:16px}
+  .insta__celulares{min-height:400px}
+  .celular{width:210px;top:34px;border-radius:38px;padding:7px}
+  .celular__tela{border-radius:30px}
+  .celular::before{width:60px;height:17px;top:16px}
+}
 /* RODAPÉ */
 .rodape{padding:80px 0 40px;border-top:1px solid rgb(255 255 255 / .1);background:#050505;font-size:15px;color:var(--muted)}
 .rodape__topo{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,3fr));gap:48px}
@@ -481,6 +524,7 @@ section[id]{scroll-margin-top:96px}
 .rodape__redes svg{width:18px;height:18px}
 .rodape__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:56px;padding-top:24px;border-top:1px solid rgb(255 255 255 / .08);font-size:13px;line-height:1.6}
 .rodape__base p{max-width:70ch}
+.rodape__credito{flex-basis:100%;color:rgb(255 255 255 / .45)}
 .rodape__link{text-decoration:underline;text-decoration-color:rgb(255 255 255 / .25);text-underline-offset:3px}
 @media (max-width:900px){ .rodape__topo{grid-template-columns:1fr 1fr} }
 @media (max-width:560px){
@@ -517,6 +561,16 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
   @keyframes gira{to{transform:rotate(360deg)}}
   @keyframes flutua{from{translate:0 -5px}to{translate:0 5px}}
   @keyframes degrade{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+}
+/* Celulares bem estreitos (até 360 px): menu mais compacto para os três botões caberem */
+@media (max-width:360px){
+  .nav__bar{gap:10px;padding:8px 10px 8px 12px}
+  .brand{gap:8px}
+  .brand__mark{width:40px;height:30px}
+  .brand__name{font-size:18px}
+  .nav__icons{gap:6px}
+  .icon-btn{width:38px;height:38px}
+  .icon-btn svg{width:18px;height:18px}
 }
 /* PASTAS — cada seção sobe por cima da anterior com uma "aba" (como pasta de arquivo), igual à referência:
    um lado alto com canto arredondado e curva suave, o outro lado baixo.
@@ -591,8 +645,6 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
     <div class="wrap">
       <div class="hero__text">
         <h1 id="hero-h"><span class="h1-area" data-t="area">Comprou um imóvel na planta</span> <span data-t="promessa">e está com problema com a construtora?</span></h1>
-
-        <p class="lead">Quer cancelar a compra, recebeu uma cobrança que parece indevida, as chaves atrasaram ou não sabe se o INCC foi aplicado certo nas parcelas?</p>
 
         <p class="nudge" data-t="nudge">Analisamos seu contrato, as cobranças e os pagamentos e explicamos <em>o que pode ser questionado no seu caso</em>.</p>
 
@@ -852,6 +904,29 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
       </div>
     </div>
   </section>
+  <section class="insta" id="instagram" aria-labelledby="insta-h">
+    <div class="wrap">
+      <div class="insta__card">
+        <div class="insta__texto reveal">
+          <span class="insta__selo">Fique por dentro</span>
+          <a class="insta__perfil" href="https://www.instagram.com/rasantosadvocacia/" target="_blank" rel="noopener">
+            <span><span class="insta__arroba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg> @rasantosadvocacia</span><small>Rafael Santos Advocacia</small></span>
+          </a>
+          <h2 id="insta-h">Acompanhe o trabalho da <span>Rafael Santos Advocacia</span></h2>
+          <span class="insta__divisor" aria-hidden="true"></span>
+          <p>Orientações sobre imóvel na planta, direito do consumidor e o dia a dia do escritório.</p>
+          <p>Para quem quer entender os próprios direitos antes de falar com um advogado.</p>
+          <a class="btn btn--gold insta__btn" href="https://www.instagram.com/rasantosadvocacia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg> Seguir no Instagram</a>
+          <p class="insta__info">Atendimento em São Paulo e online</p>
+        </div>
+        <div class="insta__celulares">
+          <div class="celular" aria-hidden="true">
+            <div class="celular__tela"><img src="img/instagram-perfil.webp" alt="" loading="lazy" decoding="async" width="720" height="1558"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="rodape" aria-label="Rodapé">
@@ -869,7 +944,7 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
         <ul>
           <li><a class="wa" href="#" data-msg="Olá! Comprei um imóvel na planta e gostaria de falar com um advogado sobre um problema com a construtora.">WhatsApp (11) 99707-9862</a></li>
           <li><a href="tel:+5511997079862">Telefone (11) 99707-9862</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Vieira+de+Morais+1713+Campo+Belo+S%C3%A3o+Paulo" target="_blank" rel="noopener">Av. Vieira de Morais, 1713, 8º andar<br>Campo Belo, São Paulo (SP)</a></li>
+          <li><a href="https://www.google.com/maps/place/RA+Santos+Advogados/@-23.6255369,-46.6666722,17z/data=!4m6!3m5!1s0x94ce5ba1693138b9:0xc5930155fa354095!8m2!3d-23.6255369!4d-46.6666722!16s%2Fg%2F11_0g3_2x4" target="_blank" rel="noopener">Av. Vieira de Morais, 1713, 8º andar<br>Campo Belo, São Paulo (SP)</a></li>
         </ul>
       </div>
       <div>
@@ -893,6 +968,7 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
     <div class="rodape__base">
       <p>CNPJ 26.913.546/0001-27 · <a class="rodape__link" href="privacidade.html">Declaração de Privacidade</a></p>
       <p>Conteúdo informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. © 2026 Rafael Santos Advocacia.</p>
+      <p class="rodape__credito">Feito com precisão · D2N Carreira e Negócios</p>
     </div>
   </div>
 </footer>
@@ -904,12 +980,13 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-  // Título conforme o grupo de anúncio do Google: link do anúncio com ?tema=imovel | consumidor | contrato | prejuizo
+  // Título conforme o grupo de anúncio do Google: link do anúncio com ?tema=distrato | cobranca | atraso | incc
+  // (sem ?tema= a página mostra o título geral). Textos sem promessa de resultado, conforme a OAB.
   const TEMAS = {
-    imovel:     {area:"Advogado imobiliário", promessa:"para comprar, vender ou alugar com segurança", nudge:"Vai fechar negócio com um imóvel? Fale com um advogado antes de assinar.", msg:"Olá! Vou comprar, vender ou alugar um imóvel e gostaria de orientação antes de fechar negócio."},
-    consumidor: {area:"Advogado do consumidor", promessa:"para cobrança indevida e nome negativado", nudge:"Recebeu uma cobrança que não reconhece ou teve o nome negativado? Conte o que aconteceu.", msg:"Olá! Recebi uma cobrança indevida / tive meu nome negativado e gostaria de orientação."},
-    contrato:   {area:"Análise de contrato", promessa:"por advogado, antes de você assinar", nudge:"Tem um contrato na mão? Envie suas dúvidas antes de assinar.", msg:"Olá! Tenho um contrato para assinar e gostaria que ele fosse analisado."},
-    prejuizo:   {area:"Indenização por danos", promessa:"quando alguém te causou prejuízo", nudge:"Uma pessoa ou empresa te causou prejuízo? Entenda se você tem direito à reparação.", msg:"Olá! Tive um prejuízo causado por outra pessoa ou empresa e gostaria de saber se tenho direito à reparação."}
+    distrato: {area:"Quer cancelar a compra", promessa:"do seu imóvel na planta?", nudge:"Analisamos o contrato e a proposta da construtora e explicamos o que pode ser questionado na devolução.", msg:"Olá! Comprei um imóvel na planta e quero entender como funciona o distrato (cancelar a compra)."},
+    cobranca: {area:"Recebeu uma cobrança da construtora", promessa:"que parece indevida?", nudge:"Analisamos o contrato, os boletos e os juros de obra e explicamos o que pode ser questionado no seu caso.", msg:"Olá! Recebi uma cobrança da construtora que acho indevida e gostaria que um advogado analisasse."},
+    atraso:   {area:"A entrega do seu imóvel", promessa:"atrasou e as chaves não chegaram?", nudge:"Analisamos o contrato e os prazos e explicamos o que pode ser feito no seu caso.", msg:"Olá! A entrega do meu imóvel na planta atrasou e gostaria de entender o que pode ser feito."},
+    incc:     {area:"O saldo do seu imóvel na planta", promessa:"só aumenta com o INCC?", nudge:"Analisamos o contrato e as parcelas e explicamos se a correção foi aplicada como diz o contrato.", msg:"Olá! Tenho dúvidas sobre a correção pelo INCC no meu contrato com a construtora."}
   };
   const tema = TEMAS[new URLSearchParams(location.search).get("tema")];
   if (tema){
@@ -917,7 +994,7 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
     document.querySelectorAll(".wa:not(.caso):not(.area):not(.wa-fixo)").forEach(a=>a.dataset.msg = tema.msg);
   }
 
-  // WhatsApp PROVISÓRIO: trocar pelo número oficial (55 + DDD + número)
+  // WhatsApp oficial do escritório (55 + DDD + número)
   const WHATSAPP = "5511997079862";
   document.querySelectorAll(".wa").forEach(a=>{
     a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.msg);
@@ -953,7 +1030,11 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
     const box = trilha.getBoundingClientRect();
     const c = n=>{ const r=trilha.querySelector(".marco--"+n+" .marco__no").getBoundingClientRect(); return {x:r.left-box.left+r.width/2, y:r.top-box.top+r.height/2}; };
     const p1=c(1), p3=c(3), p4=c(4), p5=c(5);
-    const y1=p1.y, y2=p4.y, raio=(y2-y1)/2, xIni=p1.x-150, xVira=p3.x+60, xFim=p5.x-(p4.x-p5.x);
+    // a estrada e os selos não podem passar da borda do cartão claro (telas médias)
+    const card = trilha.closest(".sinais__card").getBoundingClientRect();
+    const minX = card.left-box.left+18+42, maxX = card.right-box.left-18;
+    const y1=p1.y, y2=p4.y, raio=(y2-y1)/2;
+    const xIni=Math.max(p1.x-150, minX), xVira=Math.min(p3.x+60, maxX-raio-20), xFim=Math.max(p5.x-(p4.x-p5.x), minX);
     const d=`M ${xIni} ${y1} H ${xVira} A ${raio} ${raio} 0 0 1 ${xVira} ${y2} H ${xFim}`;
     svg.setAttribute("viewBox",`0 0 ${box.width} ${box.height}`);
     svg.querySelectorAll("path").forEach(p=>p.setAttribute("d",d));
@@ -963,6 +1044,19 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
   };
   desenhaTrilha(); addEventListener("resize", desenhaTrilha); addEventListener("load", desenhaTrilha);
   if(document.fonts) document.fonts.ready.then(desenhaTrilha);
+  // iPhone do Instagram: sobe e endireita enquanto a página rola (como na referência)
+  const cel = document.querySelector(".insta .celular");
+  if(cel && !matchMedia("(prefers-reduced-motion:reduce)").matches){
+    let pedidoCel=false;
+    const moveCel=()=>{ pedidoCel=false;
+      const r=cel.closest(".insta__card").getBoundingClientRect(), h=innerHeight;
+      const p=Math.min(1,Math.max(0,(h - r.top)/(h + r.height)));   // 0 quando o cartão entra por baixo, 1 quando sai por cima
+      cel.style.setProperty("--mov-y", ((0.5-p)*160).toFixed(1)+"px");
+      cel.style.setProperty("--mov-r", (22 - p*16).toFixed(2)+"deg");
+    };
+    addEventListener("scroll",()=>{ if(!pedidoCel){ pedidoCel=true; requestAnimationFrame(moveCel); } },{passive:true});
+    addEventListener("resize",moveCel); moveCel();
+  }
   // Botão flutuante do WhatsApp aparece quando a pessoa passa da primeira dobra
   const zap = document.querySelector(".zap"), hero = document.querySelector(".hero");
   const atualizaZap = ()=>{
