@@ -281,7 +281,7 @@ h1 .h1-area{display:block;color:var(--gold)}
 .final{position:relative;padding:140px 0;overflow:hidden;isolation:isolate;border-top:1px solid rgb(255 255 255 / .06)}
 .final__bg{position:absolute;inset:0;z-index:-1}
 .final__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:grayscale(1) brightness(.5)}
-.final__bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgb(0 0 0 / .62) 0%,rgb(0 0 0 / .86) 70%),linear-gradient(180deg,var(--pasta-cor,var(--bg)) 0%,transparent 18%,transparent 82%,var(--pasta-cor,var(--bg)) 100%)}
+.final__bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgb(0 0 0 / .62) 0%,rgb(0 0 0 / .86) 70%),linear-gradient(180deg,rgb(0 0 0 / .25) 0%,transparent 18%,transparent 82%,var(--pasta-cor,var(--bg)) 100%)}
 .final__texto{max-width:760px;margin:0 auto;text-align:center}
 .final h2{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,4vw,52px);line-height:1.08;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
 .final h2 span{display:block;color:var(--gold)}
@@ -317,11 +317,9 @@ h1 .h1-area{display:block;color:var(--gold)}
   .sobre .wrap{grid-template-columns:1fr;gap:44px}
   .sobre__texto{grid-column:1}
   .sobre{padding-top:340px}
-  .sobre__bg{top:0;bottom:auto;height:640px}
-  .sobre__bg::before{display:none}
-  .sobre__bg img{top:0;height:100%;-webkit-mask-image:none;mask-image:none}
-  .sobre__bg img{object-position:4% 30%}
-  .sobre__bg::after{background:linear-gradient(180deg,rgb(0 0 0 / .05) 10%,rgb(0 0 0 / .3) 40%,rgb(0 0 0 / .8) 68%,var(--bg) 100%)}
+  .sobre__bg::before{filter:blur(22px) brightness(.32) saturate(1.1);background-position:20% 30%}
+  .sobre__bg img{top:var(--aba,0px);height:min(640px,calc(100% - var(--aba,0px)));object-position:4% 30%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 62%,transparent 100%)}
+  .sobre__bg::after{background:linear-gradient(180deg,rgb(0 0 0 / .05) 0,rgb(0 0 0 / .2) 320px,rgb(0 0 0 / .62) 560px,rgb(0 0 0 / .7) 100%)}
   .sobre__texto{text-align:center}
   .sobre__texto > p{margin-inline:auto}
   .sobre .btn--gold{margin-inline:auto}
@@ -528,6 +526,8 @@ h1 .h1-area,main h2 > span{background:linear-gradient(270deg,#F2C46B,#CD8E24,#A8
 .pasta.casos,.pasta.final{background:var(--pasta-cor) !important}
 .pasta.casos{overflow:visible}
 .pasta.casos .casos__bg{top:calc(var(--aba) * -1)}
+.pasta.final{overflow:visible}
+.pasta.final .final__bg{top:calc(var(--aba) * -1);overflow:hidden}
 .pasta--a{--pasta-cor:#181818}
 .pasta--b{--pasta-cor:#0B0B0B}
 @media (max-width:900px){ :root{--aba:64px} }
